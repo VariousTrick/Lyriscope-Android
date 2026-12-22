@@ -400,7 +400,7 @@ public final class SpotifyMapping {
             new Availability("p.mhj0", "d", null, "p.h7j0", "k", "p.u6j0", "p.hht0"),
             new Presence("p.zht0", "p.hht0", "p.su20", 5, "p.jbm1"),
             null,
-            new Inline("p.nwg0", null, null, null, "p.ffj0", "p.djl", null, null,
+            new Inline("p.nwg0", null, null, null, "p.hfj0", "p.djl", null, null,
                     "b1", null, "p.f6f1", null, null),
             new Order("p.fit0", "p.hsh1", "p.zht0", "p.hht0", "c"),
             null,
