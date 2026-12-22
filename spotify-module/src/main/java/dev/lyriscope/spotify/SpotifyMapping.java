@@ -381,8 +381,33 @@ public final class SpotifyMapping {
                     "p.t6d", 18, "p.u3j0", "c", "p.g7t0", "p.qeh1", "d",
                     "p.b4j0", "p.iaj0"));
 
+    /**
+     * 9.2.10.3040 keeps the 11-parameter static card renderer shape ({@code p.cfw1.e}, composer
+     * {@code p.djl} at index 9) and shifts the empty lyrics seed to {@code p.h7j0.k}. The card path,
+     * availability provider, scroll-section presence, card order filter, and inline lyric slot
+     * ({@code p.f6f1.a} is the cached {@code FillElement} without a fixed height so inline
+     * translations are not clipped) are mapped. Inline visibility gates, native toggle, video
+     * switch, TrackV4 metadata ({@code Metadata$Track} no longer declares a static {@code parseFrom}
+     * in this R8 pass) and native SingAlong karaoke ({@code SettingsOuterClass$SettingsState} fields
+     * are obfuscated with no {@code offlineMode_} / {@code J} / {@code B}) remain null and are
+     * skipped by consumers.
+     */
+    private static final SpotifyMapping V9_2_10 = new SpotifyMapping(
+            "9.2.10.3040",
+            "p.n5o1",
+            new Card("p.cfw1", "e", "p.djl", 11),
+            new Compose("p.ms60", "p.xuq0", "p.ex5", "a", "p.ek7"),
+            new Availability("p.mhj0", "d", null, "p.h7j0", "k", "p.u6j0", "p.hht0"),
+            new Presence("p.zht0", "p.hht0", "p.su20", 5, "p.jbm1"),
+            null,
+            new Inline("p.nwg0", null, null, null, "p.ffj0", "p.djl", null, null,
+                    "b1", null, "p.f6f1", null, null),
+            new Order("p.fit0", "p.hsh1", "p.zht0", "p.hht0", "c"),
+            null,
+            null);
+
     private static final List<SpotifyMapping> BUILDS = Collections.unmodifiableList(
-            Arrays.asList(V9_2_8, V9_2_0, V9_1_80, V9_1_42));
+            Arrays.asList(V9_2_10, V9_2_8, V9_2_0, V9_1_80, V9_1_42));
 
     /** The mapped build for an exact {@code versionName}, or null when this release is unmapped. */
     public static SpotifyMapping of(String version) {

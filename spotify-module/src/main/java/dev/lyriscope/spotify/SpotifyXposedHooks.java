@@ -160,7 +160,12 @@ public final class SpotifyXposedHooks implements IXposedHookLoadPackage, IXposed
                 }
             }
         }
-        if (parserHooks != 2) throw new NoSuchMethodException("Expected exactly two native track metadata parsers");
+        if (parserHooks != 2) {
+            if (mapping.metadata != null) {
+                throw new NoSuchMethodException("Expected exactly two native track metadata parsers");
+            }
+            Log.w(TAG, "Native track metadata parsers not found (" + parserHooks + "); skipping parser hooks");
+        }
         Class<?> batch = Class.forName(SpotifyMapping.METADATA_BATCH, false, loader);
         for (Method method : batch.getDeclaredMethods()) {
             if (Modifier.isStatic(method.getModifiers()) && method.getReturnType() == batch &&
